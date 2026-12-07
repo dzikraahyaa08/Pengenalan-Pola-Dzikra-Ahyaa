@@ -1,0 +1,54 @@
+﻿=== EXECUTION LOG PROYEK PENGENALAN POLA (MFCC & SVM) ===
+Waktu Eksekusi : 2026-12-07 21.35.43
+Perintah       : python ekstraksi_mfcc.py\pemodelan_svm.py
+Exit Code      : 0
+===========================================================
+====================================================================
+  KLASIFIKASI HURUF HIJAIYAH (SAA, STA, SYA) - SVM (RBF & OvO)
+====================================================================
+Dataset      : 118 Latih (80%) | 30 Uji (20%) | 78 Fitur MFCC
+Model SVM    : Kernel RBF | C=1.0 | gamma=0.012821
+Support Vec  : 84 titik batas (saa=25, sta=28, sya=31)
+--------------------------------------------------------------------
+HASIL PREDIKSI 30 DATA UJI (dataset_mfcc_uji.csv):
+No.  Asli   Pred   Status   | No.  Asli   Pred   Status  
+--------------------------------------------------------------------
+1    saa    saa    [BENAR]       | 16   saa    saa    [BENAR]
+2    sya    sya    [BENAR]       | 17   sya    sya    [BENAR]
+3    sya    sya    [BENAR]       | 18   sya    sya    [BENAR]
+4    saa    saa    [BENAR]       | 19   sta    sta    [BENAR]
+5    sta    sta    [BENAR]       | 20   sya    sya    [BENAR]
+6    sta    sta    [BENAR]       | 21   sta    sta    [BENAR]
+7    saa    saa    [BENAR]       | 22   saa    saa    [BENAR]
+8    sta    sta    [BENAR]       | 23   sya    sya    [BENAR]
+9    sya    sya    [BENAR]       | 24   saa    saa    [BENAR]
+10   saa    saa    [BENAR]       | 25   sya    sya    [BENAR]
+11   sta    sta    [BENAR]       | 26   sya    sya    [BENAR]
+12   sya    sya    [BENAR]       | 27   saa    saa    [BENAR]
+13   sta    sta    [BENAR]       | 28   sta    sta    [BENAR]
+14   sta    sta    [BENAR]       | 29   sta    sta    [BENAR]
+15   saa    saa    [BENAR]       | 30   saa    saa    [BENAR]
+--------------------------------------------------------------------
+AKURASI TOTAL: 100.00% (30 dari 30 data uji tepat)
+
+CONFUSION MATRIX (3x3):
+          Pred saa  Pred sta  Pred sya
+Asli saa        10         0         0
+Asli sta         0        10         0
+Asli sya         0         0        10
+
+LAPORAN METRIK EVALUASI (Akurasi, Precision, Recall, Spesifisitas, F1):
+Kelas   TP  FP  FN  TN | Precision   Recall  Spesif.  F1-Score
+--------------------------------------------------------------------
+saa     10   0   0  20 |    1.0000   1.0000   1.0000    1.0000
+sta     10   0   0  20 |    1.0000   1.0000   1.0000    1.0000
+sya     10   0   0  20 |    1.0000   1.0000   1.0000    1.0000
+--------------------------------------------------------------------
+Rata2                  |    1.0000   1.0000   1.0000    1.0000
+Akurasi Total          : 1.0000 (100.00%)
+
+UJI LANGSUNG FILE REKAMAN AUDIO (.m4a) & SKOR DUEL OvO:
+- saa\2.1.m4a     -> Tebakan: SAA  | OvO [saa-sta: +1.0000, saa-sya: +1.0000, sta-sya: +0.0725]
+- sta\1.m4a       -> Tebakan: STA  | OvO [saa-sta: -1.0700, saa-sya: +0.1145, sta-sya: +1.2089]
+- sya\1 (1).m4a   -> Tebakan: SYA  | OvO [saa-sta: -0.4107, saa-sya: -1.0000, sta-sya: -1.0004]
+====================================================================
